@@ -1,6 +1,5 @@
-package com.example.taskmenu.dto;
+package com.example.taskmenu.dto.response;
 
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,6 +19,6 @@ public class MenuResponse {
     private Long id;
     private Long restaurantId;
     private String name;
-    private BigDecimal price;
+    private Double price;
 
 }

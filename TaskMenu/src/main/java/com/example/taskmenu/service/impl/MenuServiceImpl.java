@@ -1,20 +1,25 @@
-package com.example.taskmenu.service;
+package com.example.taskmenu.service.impl;
 
 import com.esotericsoftware.minlog.Log;
-import com.example.taskmenu.dto.MenuRequest;
-import com.example.taskmenu.dto.MenuResponse;
-import com.example.taskmenu.dto.RestaurantResponse;
+import com.example.taskmenu.PaymentClient;
+import com.example.taskmenu.dto.request.MenuRequest;
+import com.example.taskmenu.dto.response.MenuResponse;
+import com.example.taskmenu.dto.request.OrderRequest;
+import com.example.taskmenu.dto.request.PaymentRequest;
+import com.example.taskmenu.dto.response.PaymentResponse;
 import com.example.taskmenu.entity.MenuEntity;
 import com.example.taskmenu.exception.MenuNotFoundException;
 import com.example.taskmenu.mapper.MenuMapper;
 import com.example.taskmenu.repository.MenuRepository;
+import com.example.taskmenu.service.MenuProducer;
+import com.example.taskmenu.service.MenuService;
 import com.example.taskmenu.util.CacheUtil;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -28,8 +33,8 @@ import static lombok.AccessLevel.*;
 public class MenuServiceImpl implements MenuService {
     MenuRepository menuRepository;
      CacheUtil cacheUtil;
-
      MenuProducer menuProducer;
+     PaymentClient paymentClient;
 
     @Override
     public MenuResponse updateMenu(Long id, MenuRequest menuRequest) {
@@ -112,6 +117,27 @@ public class MenuServiceImpl implements MenuService {
         log.info("🗑️ Menu with id={} deleted -> cache cleared", id);
 
     }
+
+    public PaymentResponse orderFood(OrderRequest request) {
+        List<MenuEntity> menus = menuRepository.findAllById(request.getMenuIds());
+
+        double totalPrice = menus.stream()
+                .mapToDouble(MenuEntity::getPrice)
+                .sum();
+
+
+
+        PaymentRequest paymentRequest = new PaymentRequest(
+                request.getUserId(),
+                BigDecimal.valueOf(totalPrice).doubleValue()
+        );
+
+
+
+
+        return paymentClient.createPayment(paymentRequest);
+    }
+
 
 
     private String getKey(Long id){

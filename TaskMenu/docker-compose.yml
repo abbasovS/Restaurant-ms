@@ -10,7 +10,7 @@ services:
       MYSQL_PASSWORD: senan661
     ports:
       - "3309:3307"
-    volumes:
+    volumes: 
       - mysql_data:/var/lib/mysql
 
   redis:

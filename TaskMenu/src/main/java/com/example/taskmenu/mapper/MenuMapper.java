@@ -1,10 +1,8 @@
 package com.example.taskmenu.mapper;
 
-import com.example.taskmenu.dto.MenuRequest;
-import com.example.taskmenu.dto.MenuResponse;
+import com.example.taskmenu.dto.request.MenuRequest;
+import com.example.taskmenu.dto.response.MenuResponse;
 import com.example.taskmenu.entity.MenuEntity;
-
-import java.awt.*;
 
 public class MenuMapper {
 

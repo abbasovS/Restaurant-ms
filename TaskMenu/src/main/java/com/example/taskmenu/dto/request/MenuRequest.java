@@ -1,18 +1,22 @@
-package com.example.taskmenu.dto;
+package com.example.taskmenu.dto.request;
 
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.math.BigDecimal;
+
 import static lombok.AccessLevel.*;
 
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
+@Builder
 @FieldDefaults(level = PRIVATE)
-public class RestaurantRequest {
-    String name;
-    String address;
+public class MenuRequest {
+    private Long restaurantId;
+    private String name;
+    private Double price;
 }

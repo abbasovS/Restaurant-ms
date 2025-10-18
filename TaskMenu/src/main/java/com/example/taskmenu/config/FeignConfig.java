@@ -1,7 +1,7 @@
 package com.example.taskmenu.config;
 
-import com.example.taskmenu.dto.RestaurantRequest;
-import com.example.taskmenu.dto.RestaurantResponse;
+import com.example.taskmenu.dto.request.RestaurantRequest;
+import com.example.taskmenu.dto.response.RestaurantResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

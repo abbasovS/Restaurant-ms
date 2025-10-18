@@ -1,13 +1,12 @@
 package com.example.taskmenu.controller;
 
-import com.example.taskmenu.dto.MenuRequest;
-import com.example.taskmenu.dto.MenuResponse;
+import com.example.taskmenu.dto.request.MenuRequest;
+import com.example.taskmenu.dto.response.MenuResponse;
+import com.example.taskmenu.dto.request.OrderRequest;
+import com.example.taskmenu.dto.response.PaymentResponse;
 import com.example.taskmenu.service.MenuService;
-import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -60,4 +59,7 @@ public class MenuController {
     public void deleteMenu( @PathVariable Long id){
         menuService.deleteMenu(id);
     }
+
+
+
 }

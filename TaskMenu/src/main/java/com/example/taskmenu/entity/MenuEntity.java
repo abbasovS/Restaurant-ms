@@ -35,8 +35,8 @@ public class MenuEntity {
 
     Long restaurantId;
 
-    BigDecimal price;
+    Double price;
 
-     Boolean available = true;
+    Boolean available = true;
     String name;
 }

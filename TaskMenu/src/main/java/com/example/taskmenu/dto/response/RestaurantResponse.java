@@ -1,4 +1,4 @@
-package com.example.taskmenu.dto;
+package com.example.taskmenu.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
